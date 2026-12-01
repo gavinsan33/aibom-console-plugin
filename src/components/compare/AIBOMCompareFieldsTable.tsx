@@ -18,7 +18,7 @@ const AIBOMCompareFieldsTable: FC<AIBOMCompareFieldsTableProps> = ({ items, runN
   // Off by default: the view flags differences rather than hiding rows. Rows
   // no run recorded are pure noise, though, so offer to drop them.
   const [hideUnrecorded, setHideUnrecorded] = useState(false);
-  // oc-aibom's `compare --changed`.
+  // oc-aibomrun's `compare --changed`.
   const [onlyDiffering, setOnlyDiffering] = useState(false);
   const rows = buildFieldRows(items).filter(
     (row) =>

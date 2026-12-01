@@ -10,7 +10,7 @@ import AIBOMHardwareDetails, {
 } from './AIBOMHardwareDetails';
 import Section from './Section';
 
-/** "CUDA 13.0, cuDNN 9.24.0, NCCL 2.30.7", like `oc-aibom`'s Torch Build line. */
+/** "CUDA 13.0, cuDNN 9.24.0, NCCL 2.30.7", like `oc-aibomrun`'s Torch Build line. */
 const formatTorchBuild = (e: NonNullable<AIBOMData['environment']>): string =>
   (
     [

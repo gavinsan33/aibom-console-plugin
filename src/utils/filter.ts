@@ -21,7 +21,7 @@ import {
 /**
  * Narrows a list of AIBOMs by case-insensitive substring match on the given
  * criteria (the toolbar searches within one field at a time). Empty/undefined
- * fields are not filtered on. Mirrors `oc-aibom`'s interactive live filter.
+ * fields are not filtered on. Mirrors `oc-aibomrun`'s interactive live filter.
  */
 export interface AIBOMFilter {
   model?: string;

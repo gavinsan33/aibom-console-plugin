@@ -60,7 +60,7 @@ const AIBOMHeaderSection: FC<AIBOMHeaderSectionProps> = ({ item }) => {
               <Label color={verifyLabelColor(verification.status)}>
                 {verifyText[verification.status]}
               </Label>{' '}
-              {/* Detail strings come from the (English-only) verifier, like oc-aibom's. */}
+              {/* Detail strings come from the (English-only) verifier, like oc-aibomrun's. */}
               {verification.status !== 'unsigned' && verification.detail}
             </>
           ) : (

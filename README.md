@@ -21,7 +21,7 @@ user's OAuth token and existing RBAC on `aiboms.aibom.io` — no separate
 login or auth system.
 
 For a terminal-based alternative with the same filter/sort/compare
-capabilities, see [`oc-aibom`](https://github.com/gavinsan33/oc-aibom), the
+capabilities, see [`oc-aibomrun`](https://github.com/gavinsan33/oc-aibomrun), the
 `kubectl`/`oc` plugin this project's List view mirrors.
 
 Scaffolded from
@@ -64,7 +64,7 @@ yarn build   # production build
 ```
 
 The `filter`/`sort`/`flexible` utilities under `src/utils/` are a direct
-TypeScript port of `oc-aibom`'s `internal/aibom/{filter,sort,flexible}.go` —
+TypeScript port of `oc-aibomrun`'s `internal/aibom/{filter,sort,flexible}.go` —
 same field mapping, same case-insensitive exact-match semantics, same
 missing-metric/unparseable-date edge cases. Keep the two in sync if either
 changes.

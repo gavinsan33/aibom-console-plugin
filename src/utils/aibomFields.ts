@@ -1,7 +1,7 @@
 import type { AIBOMResource } from '../types/aibom';
 import { toFlexNumber } from './flexible';
 
-/** Field accessors centralize where each column/filter reads from `spec`/`spec.data`, mirroring `oc-aibom`'s `Filter.Match`/`Data` field mapping. */
+/** Field accessors centralize where each column/filter reads from `spec`/`spec.data`, mirroring `oc-aibomrun`'s `Filter.Match`/`Data` field mapping. */
 export const getJobName = (a: AIBOMResource): string => a.spec?.jobName ?? '';
 export const getModelName = (a: AIBOMResource): string => a.spec?.data?.model?.name ?? '';
 export const getExperimentIntent = (a: AIBOMResource): string => a.spec?.experimentIntent ?? '';
@@ -17,7 +17,7 @@ export const getGitRepository = (a: AIBOMResource): string =>
   a.spec?.data?.source_code?.git_repository ?? '';
 export const getCollectedAt = (a: AIBOMResource): string => a.spec?.collectedAt ?? '';
 
-// Additional accessors for the Compare view's field table (mirrors oc-aibom's Diff field list).
+// Additional accessors for the Compare view's field table (mirrors oc-aibomrun's Diff field list).
 export const getModelVersion = (a: AIBOMResource): string => a.spec?.data?.model?.version ?? '';
 export const getModelRevision = (a: AIBOMResource): string => a.spec?.data?.model?.revision ?? '';
 export const getDtype = (a: AIBOMResource): string => a.spec?.data?.model?.dtype ?? '';
@@ -53,7 +53,7 @@ export const getPythonVersion = (a: AIBOMResource): string =>
   a.spec?.data?.environment?.python_version ?? '';
 export const getTorchCudaVersion = (a: AIBOMResource): string =>
   a.spec?.data?.environment?.torch_cuda_version ?? '';
-/** "name version, ..." sorted by name, the same string `oc-aibom`'s `Environment.LibraryList` builds. */
+/** "name version, ..." sorted by name, the same string `oc-aibomrun`'s `Environment.LibraryList` builds. */
 export const getLibraries = (a: AIBOMResource): string =>
   Object.entries(a.spec?.data?.environment?.libraries ?? {})
     .sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0))

@@ -4,7 +4,7 @@ An OpenShift Console dynamic plugin for browsing and filtering `aibom.io/v1` `AI
 
 It runs inside the OpenShift web console itself, so it inherits the logged-in user's OAuth token and existing RBAC on `aiboms.aibom.io`. There is no separate login or auth system.
 
-For a terminal-based alternative with the same filter, sort and compare capabilities, see [`oc-aibom`](https://github.com/gavinsan33/oc-aibom), the `kubectl`/`oc` plugin that this plugin's List view mirrors.
+For a terminal-based alternative with the same filter, sort and compare capabilities, see [`oc-aibomrun`](https://github.com/gavinsan33/oc-aibomrun), the `kubectl`/`oc` plugin that this plugin's List view mirrors.
 
 ## Install
 
