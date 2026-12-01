@@ -8,7 +8,7 @@ appVersion: "latest"
 # OpenShift 4.22, the oldest console that loads the plugin (@console/pluginAPI >=4.22.0-0).
 kubeVersion: ">=1.35.0-0"
 home: https://gavinsan33.github.io/project-aibom/
-icon: https://gavinsan33.github.io/project-aibom/assets/logo.svg
+icon: https://gavinsan33.github.io/project-aibom/assets/logo-console.svg
 sources:
   - https://github.com/gavinsan33/aibom-console-plugin
 annotations:
