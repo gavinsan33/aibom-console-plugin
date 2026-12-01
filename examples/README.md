@@ -2,7 +2,7 @@
 
 Fake `aibom.io/v1` `AIBOM` custom resources for exercising this
 plugin's List, Detail, and Compare views without needing a real
-`aibom-webhook-service`-instrumented training/serving run.
+`aibom-operator`-instrumented training/serving run.
 
 - `aibom-granite-lora-finetune-run1.yaml` — a completed LoRA fine-tune,
   int4, 2x A100, dataset matches its declared name, full hardware telemetry.
@@ -25,7 +25,7 @@ then:
 oc apply -n <your-namespace> -f examples/
 ```
 
-You'll need `aibom-webhook-service`'s CRD (`aiboms.aibom.io`) already
+You'll need `aibom-operator`'s CRD (`aiboms.aibom.io`) already
 installed on the cluster, and create access on `aiboms.aibom.io` in the
 target namespace (the same access a workload's postprocess Job would have).
 

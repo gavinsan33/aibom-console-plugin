@@ -21,7 +21,7 @@ const signed = (d: Record<string, unknown> = data): NonNullable<AIBOMResource['s
 });
 
 describe('canonicalize', () => {
-  // Same fixture and expected bytes as aibom-webhook-service's
+  // Same fixture and expected bytes as aibom-operator's
   // test_sign_aibom_matches_go_jcs_reference_output (produced by Go's gowebpki/jcs).
   it('matches the Go/Python RFC 8785 reference output', () => {
     expect(canonicalize(data)).toBe(

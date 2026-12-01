@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import type { AIBOMData } from '../../types/aibom';
 import AIBOMTrainingSection from './AIBOMTrainingSection';
 
-// As aibom-webhook-service's postprocess writes it for a Trainer run with
+// As aibom-operator's postprocess writes it for a Trainer run with
 // weight decay (two param groups) and a reseeded torch RNG.
 const observed: AIBOMData['training'] = {
   optimizer: 'adamw_torch_fused',

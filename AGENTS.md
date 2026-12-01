@@ -2,7 +2,7 @@
 
 This is an OpenShift Console dynamic plugin for browsing/filtering
 `aibom.io/v1` `AIBOM` custom resources (produced by the sibling project
-`aibom-webhook-service`). It was scaffolded from
+`aibom-operator`). It was scaffolded from
 [`openshift/console-plugin-template`](https://github.com/openshift/console-plugin-template);
 most of the build/deploy/i18n/lint machinery below is inherited from that
 template unchanged — see its own docs for the underlying mechanics.
@@ -90,7 +90,7 @@ feature flag (below).
 
 Data: `spec.data.telemetry_series_ref` points at a separate `aibom.io/v1`
 `AIBOMTelemetry` object (payload in `spec.seriesJson`) written by
-`aibom-webhook-service` at collection time -- deliberately not inline in the AIBOM
+`aibom-operator` at collection time -- deliberately not inline in the AIBOM
 (the list page's all-AIBOMs watch would carry it) and not a ConfigMap (it would
 clutter namespaces). Schema: `src/types/telemetrySeries.ts`; source of truth is
 that repo's `IMPLEMENTATION_NOTES.md` "Telemetry Time Series". The object is found by the
@@ -163,7 +163,7 @@ resource for them -- the plugin's SA has no API access by design.
 Segmented-chart visualizations beyond what the existing metrics tables and
 the Telemetry tab already cover are deliberately out of scope until later
 work (see
-[aibom-webhook-service#94](https://github.com/gavinsan33/aibom-webhook-service/issues/94)).
+[aibom-operator#94](https://github.com/gavinsan33/aibom-operator/issues/94)).
 Don't add them speculatively.
 
 ## Data model
@@ -259,4 +259,4 @@ deliberate architecture change, flag it rather than bolting it on.
 
 - [Console Plugin SDK](https://github.com/openshift/console/tree/master/frontend/packages/console-dynamic-plugin-sdk)
 - [`oc-aibomrun`](https://github.com/gavinsan33/oc-aibomrun) — the CLI this plugin's List view mirrors
-- [`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service) — produces the AIBOM CRs this plugin reads; see its `docs/reference/schema.md` for the full data model
+- [`aibom-operator`](https://github.com/gavinsan33/aibom-operator) — produces the AIBOM CRs this plugin reads; see its `docs/reference/schema.md` for the full data model
