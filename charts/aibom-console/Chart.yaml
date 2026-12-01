@@ -1,6 +1,6 @@
 apiVersion: v2
 name: aibom-console
-description: Helm chart deploying the AIBOM OpenShift console plugin
+description: "Helm chart deploying the AIBOM OpenShift console plugin. Requires cluster-admin to install: it creates a cluster-scoped ConsolePlugin and enables it on the console operator."
 type: application
 # Unused: chart-push versions every build from git tags.
 version: 0.0.0

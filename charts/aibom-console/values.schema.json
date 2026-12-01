@@ -1,6 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "AIBOM Console Plugin",
+  "description": "Requires cluster-admin: this chart creates a cluster-scoped ConsolePlugin, a ClusterRole and a ClusterRoleBinding, and enables the plugin on the console operator. Without cluster-admin the install fails. Install the aibom-webhook chart first.",
   "type": "object",
   "properties": {
     "networkPolicy": {
