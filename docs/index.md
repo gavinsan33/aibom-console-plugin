@@ -1,6 +1,6 @@
 # AIBOM Console Plugin
 
-An OpenShift Console dynamic plugin for browsing and filtering `aibom.io/v1` `AIBOM` custom resources, produced by [`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service).
+An OpenShift Console dynamic plugin for browsing and filtering `aibom.io/v1` `AIBOM` custom resources, produced by [`aibom-operator`](https://github.com/gavinsan33/aibom-operator).
 
 It runs inside the OpenShift web console itself, so it inherits the logged-in user's OAuth token and existing RBAC on `aiboms.aibom.io`. There is no separate login or auth system.
 
@@ -8,7 +8,7 @@ For a terminal-based alternative with the same filter, sort and compare capabili
 
 ## Install
 
-With [`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service) already installed, log in as a cluster-admin and install the chart with Helm:
+With [`aibom-operator`](https://github.com/gavinsan33/aibom-operator) already installed, log in as a cluster-admin and install the chart with Helm:
 
 ```sh
 oc login

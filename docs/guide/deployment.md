@@ -35,7 +35,7 @@ See `charts/aibom-console/values.yaml` for all configuration options.
 
 ## Argo CD
 
-The chart can be managed by Argo CD, including OpenShift GitOps, alongside the webhook's charts ([Installing with Argo CD](https://github.com/gavinsan33/aibom-webhook-service/blob/main/docs/user-guide/argocd.md)):
+The chart can be managed by Argo CD, including OpenShift GitOps, alongside the webhook's charts ([Installing with Argo CD](https://github.com/gavinsan33/aibom-operator/blob/main/docs/user-guide/argocd.md)):
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1

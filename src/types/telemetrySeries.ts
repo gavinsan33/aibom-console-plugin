@@ -1,5 +1,5 @@
 /**
- * Telemetry time series stored by `aibom-webhook-service` at collection time
+ * Telemetry time series stored by `aibom-operator` at collection time
  * (its `CLAUDE.md` "Telemetry Time Series" section is the source of truth),
  * so charts survive Prometheus's ~15 day retention. The AIBOM carries a small
  * reference in `spec.data.telemetry_series_ref` (inside the signed data); the

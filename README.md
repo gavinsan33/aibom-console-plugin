@@ -15,7 +15,7 @@
 
 An OpenShift Console dynamic plugin for browsing and filtering `aibom.io/v1`
 `AIBOM` custom resources, produced by
-[`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service).
+[`aibom-operator`](https://github.com/gavinsan33/aibom-operator).
 It runs inside the OpenShift web console itself, so it inherits the logged-in
 user's OAuth token and existing RBAC on `aiboms.aibom.io` — no separate
 login or auth system.
@@ -40,7 +40,7 @@ here.
 
 ## Prerequisites
 
-- `aibom-webhook-service`'s CRD (`aiboms.aibom.io`) and its `aibom-view`
+- `aibom-operator`'s CRD (`aiboms.aibom.io`) and its `aibom-view`
   aggregated `ClusterRole` installed on the cluster. A user with `view` on a
   namespace can already browse AIBOMs there through this plugin — including
   the Telemetry charts (which read each AIBOM's stored `AIBOMTelemetry`

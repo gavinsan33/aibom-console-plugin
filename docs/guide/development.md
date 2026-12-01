@@ -29,7 +29,7 @@ After you save a change, refresh the browser to pick up the rebuilt plugin.
 
 The local console skips its own login and uses your `oc` token, so it shows exactly what your `oc` user can read. To see anything, the cluster needs:
 
-- the AIBOM CRDs from `aibom-webhook-service`, and some `AIBOM` objects in namespaces your user can read;
+- the AIBOM CRDs from `aibom-operator`, and some `AIBOM` objects in namespaces your user can read;
 - for the Telemetry tabs, AIBOMs with stored telemetry, and read access to their `AIBOMTelemetry` objects (granted by the webhook chart's `aibom-view` role).
 
 An empty list or empty charts usually means missing RBAC or data, not a plugin bug. Check with `oc get aibomrun -A` and `oc get aibomtelemetries -n <namespace>`.
