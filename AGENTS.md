@@ -246,7 +246,11 @@ adding/changing translatable strings to update `locales/en/`.
 ## Build & Deployment
 
 Helm chart: `charts/aibom-console` (from the template, values
-defaulted to this plugin's name/description). Its `patch-consoles` Job
+defaulted to this plugin's name/description). The webhook's OLM operator
+also deploys the plugin (`aibom-operator`'s `bundle/` and
+`internal/operator/consoleplugin.go`), copying the chart's Deployment,
+Service, ConfigMap, ConsolePlugin and NetworkPolicy with its defaults, so a
+change to any of those belongs in both places. Its `patch-consoles` Job
 auto-registers the plugin on the cluster's `Console` CR — no manual RBAC
 edit needed by default. The plugin's own ServiceAccount has **no** RBAC
 beyond serving static files: real API calls run through the console's proxy
