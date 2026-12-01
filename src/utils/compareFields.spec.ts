@@ -58,7 +58,7 @@ describe('buildFieldRows', () => {
 });
 
 describe('buildFieldRows training and software rows', () => {
-  it('compares optimizer, scheduler and library versions like oc-aibom', () => {
+  it('compares optimizer, scheduler and library versions like oc-aibomrun', () => {
     const run = (scheduler: string, trl: string): AIBOMResource => ({
       spec: {
         data: {
@@ -88,7 +88,7 @@ describe('buildFieldRows training and software rows', () => {
 });
 
 describe('buildFieldRows parallelism and precision rows', () => {
-  it('compares them without where each was found, like oc-aibom', () => {
+  it('compares them without where each was found, like oc-aibomrun', () => {
     const fsdp: AIBOMResource = {
       spec: {
         data: {

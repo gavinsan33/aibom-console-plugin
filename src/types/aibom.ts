@@ -3,7 +3,7 @@ import type { TelemetrySeriesRef } from './telemetrySeries';
 
 /**
  * The `aibom.io/v1` AIBOM custom resource, mirroring
- * `oc-aibom`'s `internal/aibom/types.go` (the existing CLI's Go types for
+ * `oc-aibomrun`'s `internal/aibom/types.go` (the existing CLI's Go types for
  * this same CR). Only the fields the List view needs are typed strictly;
  * `spec.data` has `x-kubernetes-preserve-unknown-fields` (no CRD-enforced
  * schema), so it's kept loosely typed and read through the accessors in
@@ -287,7 +287,7 @@ export interface MetricStats {
   segments?: MetricSegments;
 }
 
-/** `--sort-by` metric keys accepted by `oc-aibom list`, mapped to the `resource_utilization.metrics` key they read. */
+/** `--sort-by` metric keys accepted by `oc-aibomrun list`, mapped to the `resource_utilization.metrics` key they read. */
 export const SORTABLE_METRICS = {
   'gpu-utilization': 'gpu_utilization',
   'gpu-memory': 'gpu_memory_used',
@@ -300,7 +300,7 @@ export const SORTABLE_METRICS = {
 
 export type SortKey = 'age' | keyof typeof SORTABLE_METRICS;
 
-/** `resource_utilization.metrics` key order/labels, mirroring `oc-aibom`'s `telemetryMetricOrder`/`telemetryMetricLabels`. */
+/** `resource_utilization.metrics` key order/labels, mirroring `oc-aibomrun`'s `telemetryMetricOrder`/`telemetryMetricLabels`. */
 export const HARDWARE_METRIC_ORDER = [
   'gpu_utilization',
   'gpu_memory_used',
@@ -325,7 +325,7 @@ export const HARDWARE_METRIC_LABELS: Record<string, string> = {
   storage_write_throughput: 'Storage Write',
 };
 
-/** `inference.performance.metrics` key order/labels, mirroring `oc-aibom`'s `servingMetricOrder`/`servingMetricLabels`. */
+/** `inference.performance.metrics` key order/labels, mirroring `oc-aibomrun`'s `servingMetricOrder`/`servingMetricLabels`. */
 export const INFERENCE_METRIC_ORDER = [
   'time_to_first_token_seconds',
   'inter_token_latency_seconds',

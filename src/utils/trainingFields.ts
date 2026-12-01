@@ -2,7 +2,7 @@ import type { AIBOMData } from '../types/aibom';
 
 type Training = NonNullable<AIBOMData['training']>;
 
-/** Mirrors `oc-aibom`'s describe output, so the CLI and console show the same strings. */
+/** Mirrors `oc-aibomrun`'s describe output, so the CLI and console show the same strings. */
 export const formatSettingValue = (value: unknown): string => {
   if (value === null || value === undefined) return 'null';
   if (Array.isArray(value)) return `[${value.map(formatSettingValue).join(', ')}]`;
@@ -110,7 +110,7 @@ type Distributed = NonNullable<Training['distributed']>;
 
 // Without `(via: ...)`: the Training section adds it, the compare page
 // doesn't, so runs differing only in the source don't read as different.
-// Same strings as oc-aibom's internal/aibom/distributed.go.
+// Same strings as oc-aibomrun's internal/aibom/distributed.go.
 
 const plural = (n: number, one: string, many: string): string =>
   n === 1 ? `1 ${one}` : `${String(n)} ${many}`;

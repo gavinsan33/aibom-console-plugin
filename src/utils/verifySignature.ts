@@ -2,7 +2,7 @@ import { ed25519 } from '@noble/curves/ed25519.js';
 import type { AIBOMResource } from '../types/aibom';
 
 /**
- * Port of `oc-aibom`'s `internal/aibom/verify.go` (see aibom-webhook-service's
+ * Port of `oc-aibomrun`'s `internal/aibom/verify.go` (see aibom-webhook-service's
  * CLAUDE.md, "Compiled AIBOM Signing"). `valid` is the only status that may be
  * shown as "verified": the signature matches `spec.data` AND the embedded key
  * equals the one the cluster publishes.

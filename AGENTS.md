@@ -16,14 +16,14 @@ declares `@console/pluginAPI >=4.22.0-0`, and older consoles silently skip the p
 ## Scope
 
 **List view** (`src/components/AIBOMListPage.tsx`): filter/sort AIBOMs,
-mirroring [`oc-aibom list`](https://github.com/gavinsan33/oc-aibom)'s field
+mirroring [`oc-aibomrun list`](https://github.com/gavinsan33/oc-aibomrun)'s field
 mapping and sort/filter semantics exactly.
 
 **Detail view** (`src/components/AIBOMDetailPage.tsx` + `src/components/detail/`):
-a single AIBOM's full field breakdown, mirroring `oc-aibom describe`'s
+a single AIBOM's full field breakdown, mirroring `oc-aibomrun describe`'s
 section order and field mapping (see that project's `cmd/kubectl-aibomrun/main.go`
 `printDescribe` if extending this). The `Signature:` row is a real verification,
-a port of `oc-aibom`'s `internal/aibom/verify.go` (`src/utils/verifySignature.ts`,
+a port of `oc-aibomrun`'s `internal/aibom/verify.go` (`src/utils/verifySignature.ts`,
 fetched by `detail/useSignatureVerification.ts`): Ed25519 (`@noble/curves`, not
 WebCrypto -- Ed25519 support varies by browser) over `spec.data` canonicalized per
 RFC 8785 (a ~10-line `canonicalize`, pinned by the same fixture as the webhook's
@@ -35,21 +35,21 @@ Five states, same as the CLI: `valid` (the only one shown green/"Verified"),
 grant, no ConfigMap) caps the result at `unconfirmed` -- never `valid`, because a
 forger controlling `data` could embed their own key. The signature covers
 `spec.data` only, not the sibling `spec.jobName`/`modelName`/`collectedAt`
-fields the List view filters on. Not ported: `oc-aibom`'s `VerifySeries`
+fields the List view filters on. Not ported: `oc-aibomrun`'s `VerifySeries`
 (chaining the telemetry series to the signature); the Telemetry tab still only
 does the SHA-256/size integrity check described below. Only the Detail view
 verifies; List/Compare/CSV do not.
 
 **Compare view** (`src/components/AIBOMComparePage.tsx` + `src/components/compare/`):
 select 2+ AIBOMs on the List view (checkbox column + action bar), compared
-at `/aiboms/compare?items=<urlencoded ns/name pairs>`. Mirrors `oc-aibom compare`
+at `/aiboms/compare?items=<urlencoded ns/name pairs>`. Mirrors `oc-aibomrun compare`
 (`diff` is its `--changed` over two): `src/utils/compareFields.ts` shows the full
-field list for all N items (same rows as `oc-aibom`'s `compareFieldAccessors`,
+field list for all N items (same rows as `oc-aibomrun`'s `compareFieldAccessors`,
 flagging divergent rows rather than hiding agreement), `src/utils/comparePerformance.ts`
 shows Delta/%-change only at exactly 2. Its hardware rows lead with a Runtime pseudo-metric
-(`execution_metadata.duration_seconds`, shown as a duration; `oc-aibom`'s `CompareRuntime`). If
+(`execution_metadata.duration_seconds`, shown as a duration; `oc-aibomrun`'s `CompareRuntime`). If
 you're tempted to add a `Trend()`-word-based badge (`"up"`/`"down"`/`"flat"`/
-`"volatile"`) — don't; `oc-aibom` removed it from its Go types without any
+`"volatile"`) — don't; `oc-aibomrun` removed it from its Go types without any
 CLI command ever rendering it, so there's no reference format to
 mirror and you'd be inventing presentation, not porting it.
 
@@ -70,7 +70,7 @@ share it -- ~313 KiB min, one lazy chunk). Compared runs happened at different
 times, so every line is plotted against elapsed time since that run's own start,
 in the run's `runChartColor` (matches its `Label` in the tables). Clicking a run's `Label` above the
 charts hides its lines and limits (outlined label; the last shown run can't be hidden), and the
-charts rescale to the runs still shown -- unlike `oc-aibom graph`'s `1`-`9`, which keep the scale. Every chart in a
+charts rescale to the runs still shown -- unlike `oc-aibomrun graph`'s `1`-`9`, which keep the scale. Every chart in a
 tab shares the same x range, `[0, longest window]` (`sharedElapsedMax`), rather than
 auto-fitting its own data: metrics start reporting at different times (vLLM's only
 once the server is up, TTFT only once a request completes), and auto-fitting stretched
@@ -176,7 +176,7 @@ and `src/utils/flexible.ts`'s `toFlexNumber`, not by assuming a strict
 `AIBOMData` shape — `src/types/aibom.ts` types it loosely on purpose.
 
 `src/utils/filter.ts` and `src/utils/sort.ts` are a direct TypeScript port of
-`oc-aibom`'s `internal/aibom/{filter,sort}.go`. If either side's filter set,
+`oc-aibomrun`'s `internal/aibom/{filter,sort}.go`. If either side's filter set,
 sort keys, or edge-case behavior (missing metric defaults to 0 not excluded;
 unparseable/missing `collectedAt` always sorts last) changes, update both
 and re-check `*.spec.ts` against the Go `*_test.go` files.
@@ -258,5 +258,5 @@ deliberate architecture change, flag it rather than bolting it on.
 ## References
 
 - [Console Plugin SDK](https://github.com/openshift/console/tree/master/frontend/packages/console-dynamic-plugin-sdk)
-- [`oc-aibom`](https://github.com/gavinsan33/oc-aibom) — the CLI this plugin's List view mirrors
+- [`oc-aibomrun`](https://github.com/gavinsan33/oc-aibomrun) — the CLI this plugin's List view mirrors
 - [`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service) — produces the AIBOM CRs this plugin reads; see its `docs/reference/schema.md` for the full data model

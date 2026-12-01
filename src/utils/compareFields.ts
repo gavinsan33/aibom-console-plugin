@@ -46,7 +46,7 @@ export interface FieldRow {
   differs: boolean;
 }
 
-/** One row per field `oc-aibom`'s `Diff` compares, applied across N items instead of just 2. */
+/** One row per field `oc-aibomrun`'s `Diff` compares, applied across N items instead of just 2. */
 const FIELD_ACCESSORS: { label: string; getValue: (a: AIBOMResource) => string }[] = [
   { label: 'Job', getValue: getJobName },
   { label: 'Experiment Intent', getValue: getExperimentIntent },
@@ -88,7 +88,7 @@ const FIELD_ACCESSORS: { label: string; getValue: (a: AIBOMResource) => string }
  * Each run's Libraries narrowed to the libraries whose version isn't the same
  * in every run ("not imported" where a run didn't import it), plus how many others
  * match, so a one-library change isn't a whole differing list. Runs that
- * recorded no libraries stay empty and don't count. As oc-aibom's
+ * recorded no libraries stay empty and don't count. As oc-aibomrun's
  * libraryDifferences.
  */
 export function libraryDifferences(items: AIBOMResource[]): string[] {

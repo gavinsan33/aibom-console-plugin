@@ -1,4 +1,4 @@
-/** Mirrors `oc-aibom`'s `formatPodStatus`/`statusCell` coloring rule. */
+/** Mirrors `oc-aibomrun`'s `formatPodStatus`/`statusCell` coloring rule. */
 export type StatusColor = 'red' | 'green' | 'yellow' | undefined;
 
 export function podStatusColor(status: string | undefined): StatusColor {

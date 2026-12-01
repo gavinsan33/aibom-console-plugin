@@ -27,7 +27,7 @@ export interface PerformanceRow {
   metricKey: string;
   label: string;
   values: PerformanceCell[];
-  /** Only populated when exactly 2 items are compared, mirroring `oc-aibom diff`'s pairwise-only Delta/% Change columns. */
+  /** Only populated when exactly 2 items are compared, mirroring `oc-aibomrun diff`'s pairwise-only Delta/% Change columns. */
   delta?: number;
   pctChange?: number;
 }
@@ -43,7 +43,7 @@ export interface MetricSet {
 /**
  * Pseudo-metric leading the hardware rows: the run's wall-clock duration
  * (`execution_metadata.duration_seconds`), so how long each run took sits
- * next to what it used. Mirrors `oc-aibom`'s `CompareRuntime`.
+ * next to what it used. Mirrors `oc-aibomrun`'s `CompareRuntime`.
  */
 export const RUNTIME_KEY = 'runtime';
 
@@ -77,7 +77,7 @@ export const INFERENCE: MetricSet = {
 
 /**
  * One row per metric (hardware by default), one value per selected item --
- * mirrors `oc-aibom`'s `DiffPerformance` (2 items: value + delta/pct-change)
+ * mirrors `oc-aibomrun`'s `DiffPerformance` (2 items: value + delta/pct-change)
  * and `compare` (N items: value only), unified into a single N-scalable shape.
  * Pass `INFERENCE` for the serving-engine metrics instead.
  */

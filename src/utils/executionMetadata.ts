@@ -3,7 +3,7 @@ import { toFlexNumber } from './flexible';
 
 /**
  * Renders whole seconds as a compact Go-`time.Duration`-style string (e.g.
- * "1h5m30s", "45s") -- mirrors `oc-aibom`'s `ExecutionMetadata.Duration()`
+ * "1h5m30s", "45s") -- mirrors `oc-aibomrun`'s `ExecutionMetadata.Duration()`
  * closely enough for display purposes (this project's durations are always
  * whole seconds, so the sub-second-precision cases Go's own formatter
  * handles don't arise here). Returns `undefined` when unavailable, matching
@@ -28,7 +28,7 @@ export function formatDuration(durationSeconds: unknown): string | undefined {
  * sibling pods that started at slightly different times. String comparison
  * is sufficient since `start_time` is always ISO-8601 in the same format,
  * where lexicographic order matches chronological order. Mirrors
- * `oc-aibom`'s `ExecutionMetadata.EarliestPodStart()`.
+ * `oc-aibomrun`'s `ExecutionMetadata.EarliestPodStart()`.
  */
 export function earliestPodStart(pods: AIBOMPod[] | undefined): string | undefined {
   let earliest: string | undefined;

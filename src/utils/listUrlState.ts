@@ -31,7 +31,7 @@ export const DEFAULT_SORT_KEY: SortKey = 'age';
 
 /**
  * Age sorts "ascending" = youngest (most recently collected) first, mirroring
- * `oc-aibom`'s `SortByAge`, so newest-first is the default direction for age.
+ * `oc-aibomrun`'s `SortByAge`, so newest-first is the default direction for age.
  * Metrics default to highest-first (descending).
  */
 export const defaultAscending = (key: SortKey): boolean => key === 'age';
