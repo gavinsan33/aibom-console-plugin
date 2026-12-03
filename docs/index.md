@@ -8,7 +8,9 @@ For a terminal-based alternative with the same filter, sort and compare capabili
 
 ## Install
 
-With [`aibom-operator`](https://github.com/gavinsan33/aibom-operator) already installed, log in as a cluster-admin and install the chart with Helm:
+If you installed the AIBOM operator through OLM, it already deploys this plugin: choose **Enable** under **Console plugin** on the operator's install page, or later on its details page. See [Installing with OLM](https://gavinsan33.github.io/project-aibom/aibom-operator/user-guide/olm/#enable-the-console-plugin).
+
+With [`aibom-operator`](https://github.com/gavinsan33/aibom-operator) installed from its Helm charts instead, log in as a cluster-admin and install this plugin's chart with Helm:
 
 ```sh
 oc login

@@ -107,6 +107,8 @@ This publishes a dev build versioned from the latest release tag: the next patch
 
 ## Deployment
 
+With the AIBOM operator, the plugin is already deployed: enable it under **Console plugin** on the operator's install or details page ([Installing with OLM](https://gavinsan33.github.io/project-aibom/aibom-operator/user-guide/olm/#enable-the-console-plugin)). The steps below are for the Helm chart.
+
 Log in to your cluster and deploy:
 
 ```sh

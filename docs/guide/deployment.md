@@ -1,5 +1,13 @@
 # Deployment
 
+## With the operator
+
+The AIBOM operator deploys the plugin alongside the webhook, so there's nothing to install here. Enable it under **Console plugin** on the operator's install or details page ([Installing with OLM](https://gavinsan33.github.io/project-aibom/aibom-operator/user-guide/olm/#enable-the-console-plugin)). The rest of this page is for the Helm install; don't install the chart as well, since both create the same `ConsolePlugin`.
+
+To change the [feature flags](#feature-flags) with the operator, edit `feature-flags.json` in the `aibom-console-plugin` ConfigMap in the operator's namespace, then run `oc rollout restart deployment/aibom-console-plugin` there, since the file is mounted with `subPath` and doesn't refresh on its own. An operator upgrade may reset it.
+
+## With Helm
+
 Log in to your cluster and deploy:
 
 ```sh
@@ -9,7 +17,7 @@ just deploy
 
 This installs the newest release of the `oci://quay.io/project-aibom/aibom-console` chart, which runs the image built for that release, into the `aibom-console-plugin` namespace. Pass `--namespace=<ns>` to change it.
 
-## Common options
+### Common options
 
 Pin a release, or install the newest dev build from `main`:
 
@@ -33,7 +41,7 @@ helm upgrade -i aibom-console-plugin oci://quay.io/project-aibom/aibom-console \
 
 See `charts/aibom-console/values.yaml` for all configuration options.
 
-## Argo CD
+### Argo CD
 
 The chart can be managed by Argo CD, including OpenShift GitOps, alongside the webhook's charts ([Installing with Argo CD](https://github.com/gavinsan33/aibom-operator/blob/main/docs/user-guide/argocd.md)):
 
@@ -68,6 +76,10 @@ The plugin is enabled by the chart's patcher Job, a Helm `post-install,post-upgr
 **Removing.** Argo CD versions that ignore Helm `pre-delete` hooks skip the chart's removal Job, so deleting the Application leaves the plugin in `spec.plugins`, and the console keeps trying to load it. Remove it by hand with the `oc` command under [Uninstall](#uninstall).
 
 ## Uninstall
+
+With the operator, disable the plugin on the operator's details page; uninstalling the operator is covered in [Installing with OLM](https://gavinsan33.github.io/project-aibom/aibom-operator/user-guide/olm/#uninstalling).
+
+With Helm:
 
 ```sh
 just uninstall
