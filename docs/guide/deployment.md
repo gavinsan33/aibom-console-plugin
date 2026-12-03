@@ -2,7 +2,7 @@
 
 ## With the operator
 
-The AIBOM operator deploys the plugin alongside the webhook, so there's nothing to install here. Enable it under **Console plugin** on the operator's install or details page ([Installing with OLM](https://gavinsan33.github.io/project-aibom/aibom-operator/user-guide/olm/#enable-the-console-plugin)). The rest of this page is for the Helm install; don't install the chart as well, since both create the same `ConsolePlugin`.
+The AIBOM operator deploys the plugin alongside the webhook, so there's nothing to install here. Enable it under **Console plugin** on the operator's install or details page, which only cluster-admins see, or from the command line ([Installing with OLM](https://gavinsan33.github.io/project-aibom/aibom-operator/user-guide/olm/#enable-the-console-plugin)). The rest of this page is for the Helm install; don't install the chart as well, since both create the same `ConsolePlugin`.
 
 To change the [feature flags](#feature-flags) with the operator, edit `feature-flags.json` in the `aibom-console-plugin` ConfigMap in the operator's namespace, then run `oc rollout restart deployment/aibom-console-plugin` there, since the file is mounted with `subPath` and doesn't refresh on its own. An operator upgrade may reset it.
 
