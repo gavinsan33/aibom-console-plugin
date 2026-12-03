@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Checkbox } from '@patternfly/react-core';
+import { Checkbox, Label } from '@patternfly/react-core';
 import { SortByDirection, Table, Thead, Tbody, Tr, Th, Td } from '@patternfly/react-table';
 import type { AIBOMResource, SortKey } from '../types/aibom';
 import {
@@ -12,12 +12,14 @@ import {
   getMetricAvg,
   getMetricUnit,
   getModelName,
+  getStatus,
   getWeightPrecision,
   hasMetric,
 } from '../utils/aibomFields';
 import { SORTABLE_METRICS } from '../types/aibom';
 import { withUnit } from '../utils/formatMetricValue';
 import { formatTimestamp } from '../utils/formatTimestamp';
+import { podStatusColor } from '../utils/podStatus';
 import { defaultAscending } from '../utils/listUrlState';
 
 interface AIBOMListTableProps {
@@ -86,7 +88,8 @@ const AIBOMListTable: FC<AIBOMListTableProps> = ({
           <Th {...sortParams('age', collectedAtIndex)} modifier="nowrap">
             {t('Collected at')}
           </Th>
-          {metricKey && <Th {...sortParams(sortKey, collectedAtIndex + 1)}>{sortKey}</Th>}
+          <Th modifier="nowrap">{t('Status')}</Th>
+          {metricKey && <Th {...sortParams(sortKey, collectedAtIndex + 2)}>{sortKey}</Th>}
         </Tr>
       </Thead>
       <Tbody>
@@ -122,6 +125,15 @@ const AIBOMListTable: FC<AIBOMListTableProps> = ({
             <Td dataLabel={t('GPU type')}>{getGpuType(item) || '—'}</Td>
             <Td dataLabel={t('Collected at')} modifier="nowrap">
               {formatTimestamp(getCollectedAt(item))}
+            </Td>
+            <Td dataLabel={t('Status')} modifier="nowrap">
+              {getStatus(item) ? (
+                <Label isCompact color={podStatusColor(getStatus(item))}>
+                  {getStatus(item)}
+                </Label>
+              ) : (
+                '—'
+              )}
             </Td>
             {metricKey && (
               <Td dataLabel={sortKey}>

@@ -21,6 +21,7 @@ function item(
       data: {
         model,
         environment: { gpu_type: 'A100' },
+        execution_metadata: { status: 'OOMKilled' },
         resource_utilization: { metrics: { gpu_utilization: { avg: 42, unit: '%' } } },
       },
     },
@@ -42,6 +43,24 @@ describe('AIBOMListTable', () => {
     expect(screen.getByText('Job')).toBeInTheDocument();
     expect(screen.getByText('granite-3.0-8b')).toBeInTheDocument();
     expect(screen.queryByText('gpu-utilization')).not.toBeInTheDocument();
+  });
+
+  it('shows the termination status like the CLI list', () => {
+    const noStatus = item('run-b');
+    delete noStatus.spec?.data?.execution_metadata;
+    renderWithRouter(
+      <AIBOMListTable
+        items={[item('run-a'), noStatus]}
+        sortKey="age"
+        ascending={false}
+        onSort={jest.fn()}
+        selected={new Set()}
+        onToggleSelect={jest.fn()}
+      />,
+    );
+    expect(screen.getByText('Status')).toBeInTheDocument();
+    expect(screen.getByText('OOMKilled')).toBeInTheDocument();
+    expect(screen.getAllByRole('row')[2]).toHaveTextContent('—');
   });
 
   it('adds a metric column when sorting by a performance metric', () => {

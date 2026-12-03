@@ -16,6 +16,8 @@ export const getGitBranch = (a: AIBOMResource): string =>
 export const getGitRepository = (a: AIBOMResource): string =>
   a.spec?.data?.source_code?.git_repository ?? '';
 export const getCollectedAt = (a: AIBOMResource): string => a.spec?.collectedAt ?? '';
+export const getStatus = (a: AIBOMResource): string =>
+  a.spec?.data?.execution_metadata?.status ?? '';
 
 // Additional accessors for the Compare view's field table (mirrors oc-aibomrun's Diff field list).
 export const getModelVersion = (a: AIBOMResource): string => a.spec?.data?.model?.version ?? '';
