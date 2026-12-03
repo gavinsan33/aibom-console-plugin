@@ -242,6 +242,12 @@ export interface AIBOMData {
   };
   /** Metrics the run should have had but Prometheus didn't return (record format 1.1.0+). */
   warnings?: string[];
+  /**
+   * The watcher's HMAC check of each pod's in-pod data, by pod then source
+   * (discovery, storage, dataset): verified, unverified (no key) or dropped.
+   * Record format 1.2.0+.
+   */
+  data_integrity?: Record<string, Record<string, string>>;
   _metadata?: {
     aibom_version?: string;
     generated_at?: string;
