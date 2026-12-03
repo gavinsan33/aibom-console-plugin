@@ -240,6 +240,8 @@ export interface AIBOMData {
     note?: string;
     metrics?: Record<string, MetricStats>;
   };
+  /** Metrics the run should have had but Prometheus didn't return (record format 1.1.0+). */
+  warnings?: string[];
   _metadata?: {
     aibom_version?: string;
     generated_at?: string;

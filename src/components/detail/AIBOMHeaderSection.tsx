@@ -1,12 +1,13 @@
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DescriptionList, Label, Spinner } from '@patternfly/react-core';
+import { DescriptionList, Label, Spinner, Stack } from '@patternfly/react-core';
 import type { AIBOMResource } from '../../types/aibom';
 import { earliestPodStart, formatDuration } from '../../utils/executionMetadata';
 import { formatTimeRange } from '../../utils/formatTimestamp';
 import { podStatusColor } from '../../utils/podStatus';
 import { verifyLabelColor } from './verifyLabel';
 import Field from './Field';
+import AIBOMWarnings from './AIBOMWarnings';
 import Section from './Section';
 import { useSignatureVerification } from './useSignatureVerification';
 
@@ -32,42 +33,46 @@ const AIBOMHeaderSection: FC<AIBOMHeaderSectionProps> = ({ item }) => {
 
   return (
     <Section title={t('Overview')}>
-      <DescriptionList
-        isHorizontal
-        isCompact
-        columnModifier={{ default: '1Col', md: '2Col', lg: '3Col' }}
-      >
-        <Field label={t('Name')}>{item.metadata?.name}</Field>
-        <Field label={t('Namespace')}>{item.metadata?.namespace}</Field>
-        <Field label={t('Job')}>{spec.jobName}</Field>
-        {data.experiment_name && data.experiment_name !== spec.jobName && (
-          <Field label={t('Experiment')}>{data.experiment_name}</Field>
-        )}
-        <Field label={t('Description')}>{data.experiment_description}</Field>
-        <Field label={t('Experiment intent')}>
-          {spec.experimentIntent}
-          {data.experiment_intent_declared_via && ` (via: ${data.experiment_intent_declared_via})`}
-        </Field>
-        <Field label={t('Runtime')}>
-          {duration && start && `${duration} (${formatTimeRange(start, spec.collectedAt)})`}
-        </Field>
-        <Field label={t('Status')}>
-          {status && <Label color={podStatusColor(status)}>{status}</Label>}
-        </Field>
-        <Field label={t('Signature')}>
-          {verification ? (
-            <>
-              <Label color={verifyLabelColor(verification.status)}>
-                {verifyText[verification.status]}
-              </Label>{' '}
-              {/* Detail strings come from the (English-only) verifier, like oc-aibomrun's. */}
-              {verification.status !== 'unsigned' && verification.detail}
-            </>
-          ) : (
-            <Spinner size="md" aria-label={t('Verifying signature')} />
+      <Stack hasGutter>
+        <DescriptionList
+          isHorizontal
+          isCompact
+          columnModifier={{ default: '1Col', md: '2Col', lg: '3Col' }}
+        >
+          <Field label={t('Name')}>{item.metadata?.name}</Field>
+          <Field label={t('Namespace')}>{item.metadata?.namespace}</Field>
+          <Field label={t('Job')}>{spec.jobName}</Field>
+          {data.experiment_name && data.experiment_name !== spec.jobName && (
+            <Field label={t('Experiment')}>{data.experiment_name}</Field>
           )}
-        </Field>
-      </DescriptionList>
+          <Field label={t('Description')}>{data.experiment_description}</Field>
+          <Field label={t('Experiment intent')}>
+            {spec.experimentIntent}
+            {data.experiment_intent_declared_via &&
+              ` (via: ${data.experiment_intent_declared_via})`}
+          </Field>
+          <Field label={t('Runtime')}>
+            {duration && start && `${duration} (${formatTimeRange(start, spec.collectedAt)})`}
+          </Field>
+          <Field label={t('Status')}>
+            {status && <Label color={podStatusColor(status)}>{status}</Label>}
+          </Field>
+          <Field label={t('Signature')}>
+            {verification ? (
+              <>
+                <Label color={verifyLabelColor(verification.status)}>
+                  {verifyText[verification.status]}
+                </Label>{' '}
+                {/* Detail strings come from the (English-only) verifier, like oc-aibomrun's. */}
+                {verification.status !== 'unsigned' && verification.detail}
+              </>
+            ) : (
+              <Spinner size="md" aria-label={t('Verifying signature')} />
+            )}
+          </Field>
+        </DescriptionList>
+        <AIBOMWarnings warnings={data.warnings} />
+      </Stack>
     </Section>
   );
 };

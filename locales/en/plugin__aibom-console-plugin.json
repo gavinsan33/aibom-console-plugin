@@ -118,6 +118,7 @@
   "Memory": "Memory",
   "Metric": "Metric",
   "Min": "Min",
+  "Missing metrics": "Missing metrics",
   "Mixed precision": "Mixed precision",
   "Model": "Model",
   "N/A": "N/A",
