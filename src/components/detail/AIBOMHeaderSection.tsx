@@ -1,8 +1,9 @@
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DescriptionList, Label, Spinner, Stack } from '@patternfly/react-core';
+import { Alert, DescriptionList, Label, Spinner, Stack } from '@patternfly/react-core';
 import type { AIBOMResource } from '../../types/aibom';
 import { earliestPodStart, formatDuration } from '../../utils/executionMetadata';
+import { integrityIssues } from '../../utils/dataIntegrity';
 import { formatTimeRange } from '../../utils/formatTimestamp';
 import { podStatusColor } from '../../utils/podStatus';
 import { verifyLabelColor } from './verifyLabel';
@@ -23,6 +24,7 @@ const AIBOMHeaderSection: FC<AIBOMHeaderSectionProps> = ({ item }) => {
   const start = earliestPodStart(data.execution_metadata?.pods);
   const duration = formatDuration(data.execution_metadata?.duration_seconds);
   const verification = useSignatureVerification(item);
+  const issues = integrityIssues(data.data_integrity);
   const verifyText = {
     valid: t('Verified'),
     unsigned: t('Not signed'),
@@ -71,6 +73,15 @@ const AIBOMHeaderSection: FC<AIBOMHeaderSectionProps> = ({ item }) => {
             )}
           </Field>
         </DescriptionList>
+        {issues.length > 0 && (
+          <Alert isInline isPlain variant="warning" title={t('In-pod data not verified')}>
+            {/* Pod and source names, and statuses, come from the record. */}
+            {issues.join('; ')}.{' '}
+            {t(
+              'Dropped data had a missing or invalid signature and is left out of this AIBOM; unverified data had no key to check against.',
+            )}
+          </Alert>
+        )}
         <AIBOMWarnings warnings={data.warnings} />
       </Stack>
     </Section>
